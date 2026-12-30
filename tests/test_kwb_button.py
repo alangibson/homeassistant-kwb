@@ -69,7 +69,7 @@ class ResetTests(unittest.IsolatedAsyncioTestCase):
         power = MagicMock()
         power.device_info = {"identifiers": {("kwb_heaters", "heater")}}
         energy = sensor_class(power, "sensor.power", "heater", "Basement")
-        energy.hass = MagicMock()
+        energy.hass = MagicMock(is_stopping=False)
         energy.hass.data = {}
         energy.async_write_ha_state = MagicMock()
         start = dt_util.utcnow()
@@ -106,7 +106,7 @@ class ResetTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(energy.native_value, Decimal("0.1"))
         # Restart from serialized zero data, exercising the actual restore decoder.
         restored = sensor_class(power, "sensor.power", "heater", "Basement")
-        restored.hass = MagicMock()
+        restored.hass = MagicMock(is_stopping=False)
         restored.hass.data = {}
         restored.hass.states.get.return_value = state(12, 1860)
         restored.async_write_ha_state = MagicMock()

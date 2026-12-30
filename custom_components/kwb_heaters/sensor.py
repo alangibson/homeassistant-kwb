@@ -403,11 +403,15 @@ class KWBResettableIntegrationSensor(IntegrationSensor):
     def __init__(
         self, *, hass: HomeAssistant | None = None, **kwargs: Any
     ) -> None:
-        """Pass hass only to HA versions whose integral constructor requires it."""
-        if "hass" in signature(IntegrationSensor.__init__).parameters:
+        """Pass version-specific arguments only to HA versions that accept them."""
+        parameters = signature(IntegrationSensor.__init__).parameters
+        if "hass" in parameters:
             if hass is None:
                 raise TypeError("This Home Assistant version requires hass")
             kwargs["hass"] = hass
+        if "device_class" in parameters:
+            # Required since HA 2026.12; None keeps inferring it from the source.
+            kwargs.setdefault("device_class", None)
         super().__init__(**kwargs)
 
     @override

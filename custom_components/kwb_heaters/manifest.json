@@ -11,7 +11,7 @@
     "git+https://github.com/alangibson/pykwb.git@improvements#pykwb==0.1.11"
   ],
   "config_flow": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "dependencies": [
     "integration"
   ]

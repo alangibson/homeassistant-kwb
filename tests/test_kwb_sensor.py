@@ -57,7 +57,7 @@ class EnergyOutputTests(unittest.IsolatedAsyncioTestCase):
         power = MagicMock()
         power.device_info = {"identifiers": {("kwb_heaters", "heater")}}
         energy = KWBEnergyOutputSensor(power, "sensor.boiler_power", "heater", "Boiler")
-        energy.hass = MagicMock()
+        energy.hass = MagicMock(is_stopping=False)
         energy.async_write_ha_state = MagicMock()
         start = dt_util.utcnow()
 
@@ -90,7 +90,7 @@ class EnergyOutputTests(unittest.IsolatedAsyncioTestCase):
         restored = KWBEnergyOutputSensor(
             power, "sensor.boiler_power", "heater", "Boiler"
         )
-        restored.hass = MagicMock()
+        restored.hass = MagicMock(is_stopping=False)
         restored.hass.states.get.return_value = state(12, 100)
         restored.async_write_ha_state = MagicMock()
         restored.async_get_last_state = AsyncMock(return_value=None)
@@ -138,7 +138,7 @@ class PelletConsumptionTests(unittest.IsolatedAsyncioTestCase):
         power = MagicMock()
         power.device_info = {"identifiers": {("kwb_heaters", "heater")}}
         energy = KWBPelletConsumptionSensor(power, "sensor.boiler_pellet_rate", "heater", "Boiler")
-        energy.hass = MagicMock()
+        energy.hass = MagicMock(is_stopping=False)
         energy.async_write_ha_state = MagicMock()
         self.assertEqual(energy.native_value, 0)
         self.assertEqual(energy.suggested_display_precision, 2)
@@ -188,7 +188,7 @@ class PelletConsumptionTests(unittest.IsolatedAsyncioTestCase):
         restored = KWBPelletConsumptionSensor(
             power, "sensor.boiler_pellet_rate", "heater", "Boiler"
         )
-        restored.hass = MagicMock()
+        restored.hass = MagicMock(is_stopping=False)
         restored.hass.states.get.return_value = state(12, 100)
         restored.async_write_ha_state = MagicMock()
         restored.async_get_last_state = AsyncMock(return_value=None)
